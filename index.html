@@ -33,9 +33,15 @@
             color: #333;
             font-weight: 600;
             margin: 0 5px;
+            padding: 8px 15px !important;
         }
-        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+        .navbar-nav .nav-link:hover {
             color: var(--primary-color);
+        }
+        .navbar-nav .nav-link.active {
+            background-color: var(--primary-color);
+            color: #fff !important;
+            border-radius: 4px;
         }
         .login-btn {
             background-color: var(--primary-color);
@@ -202,6 +208,148 @@
             padding-bottom: 40px;
             margin-bottom: 40px;
         }
+
+        /* Page Hero */
+        .page-hero {
+            background-image: url('images/journals-hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(6, 37, 104, 0.7);
+        }
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        .page-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        .page-hero .breadcrumb {
+            justify-content: center;
+            margin-bottom: 0;
+            background: transparent;
+            padding: 0;
+            font-size: 1.1rem;
+        }
+        .page-hero .breadcrumb-item, .page-hero .breadcrumb-item a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        .page-hero .breadcrumb-item.active {
+            color: #fff;
+        }
+        .page-hero .breadcrumb-item + .breadcrumb-item::before {
+            color: #ddd;
+        }
+
+        /* Table Section */
+        .table-section {
+            padding: 60px 0;
+        }
+        .table-section h2 {
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        .table th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+        }
+        .table td {
+            vertical-align: middle;
+        }
+        .table a {
+            color: #0d6efd;
+            text-decoration: none;
+        }
+        .table a:hover {
+            text-decoration: underline;
+        }
+        .table img {
+            max-width: 100px;
+            height: auto;
+            border-radius: 4px;
+        }
+        .table .scope-img {
+            max-width: 150px;
+        }
+
+        /* Our Journals Section */
+        .our-journals-section {
+            padding: 0 0 60px;
+        }
+        .our-journals-section h2 {
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        .journal-card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .journal-card h4 {
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.25rem;
+        }
+        .journal-card p {
+            text-align: justify;
+            margin-bottom: 0;
+            line-height: 1.8;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+        .form-section h3 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .form-section .form-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        .btn-send {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 10px 40px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .btn-send:hover {
+            background-color: #041a4a;
+            color: #fff;
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(6, 37, 104, 0.25);
+        }
     </style>
 </head>
 <body>
@@ -221,7 +369,7 @@
                         <a class="nav-link" href="#">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Journals</a>
+                        <a class="nav-link active" href="#">Journals</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Books</a>
@@ -246,88 +394,133 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
+    <!-- Page Hero Section -->
+    <section class="page-hero">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-5 mb-lg-0">
-                    <h1 class="hero-title">AIM</h1>
-                    <p class="hero-subtitle">Accelerating the publication process of high quality scientific and technical research papers</p>
-                </div>
-                <div class="col-lg-6">
-                    <img src="images/hero-building.jpg" alt="Hero Building" class="hero-image img-fluid">
-                </div>
+            <h1>Journals</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Journals</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Table Section -->
+    <section class="table-section">
+        <div class="container">
+            <h2>Journals</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered text-center align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Subject</th>
+                            <th>ISSN(Online)</th>
+                            <th>E-Mail</th>
+                            <th>Submit Article</th>
+                            <th>Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="images/thumb-1.jpg" alt="Thumb 1"></td>
+                            <td><a href="#">Computational Engineering and Physical Modeling</a></td>
+                            <td>2588-6959</td>
+                            <td><a href="mailto:cepm@pouyanpress.com">cepm@pouyanpress.com</a></td>
+                            <td><a href="#">Submit Article</a></td>
+                            <td><img src="images/scope-1.png" alt="Scope 1" class="scope-img"></td>
+                        </tr>
+                        <tr>
+                            <td><img src="images/thumb-2.jpg" alt="Thumb 2"></td>
+                            <td><a href="#">Journal of Engineering in Industrial Research</a></td>
+                            <td>2783-428X</td>
+                            <td><a href="mailto:jeir@pouyanpress.com">jeir@pouyanpress.com</a></td>
+                            <td><a href="#">Submit Article</a></td>
+                            <td><img src="images/scope-2.png" alt="Scope 2" class="scope-img"></td>
+                        </tr>
+                        <tr>
+                            <td><img src="images/thumb-3.jpg" alt="Thumb 3"></td>
+                            <td><a href="#">Reliability Engineering and Resilience</a></td>
+                            <td>2676-5906</td>
+                            <td><a href="mailto:rer@pouyanpress.com">rer@pouyanpress.com</a></td>
+                            <td><a href="#">Submit Article</a></td>
+                            <td><img src="images/scope-3.png" alt="Scope 3" class="scope-img"></td>
+                        </tr>
+                        <tr>
+                            <td><img src="images/thumb-4.jpg" alt="Thumb 4"></td>
+                            <td><a href="#">Journal of Soft Computing in Civil Engineering</a></td>
+                            <td>2588-2872</td>
+                            <td><a href="mailto:scce@pouyanpress.com">scce@pouyanpress.com</a></td>
+                            <td><a href="#">Submit Article</a></td>
+                            <td><img src="images/scope-4.png" alt="Scope 4" class="scope-img"></td>
+                        </tr>
+                        <tr>
+                            <td><img src="images/thumb-5.jpg" alt="Thumb 5"></td>
+                            <td><a href="#">Water and Environmental Sustainability</a></td>
+                            <td>2783-4271</td>
+                            <td><a href="mailto:wes@pouyanpress.com">wes@pouyanpress.com</a></td>
+                            <td><a href="#">Submit Article</a></td>
+                            <td><img src="images/scope-5.png" alt="Scope 5" class="scope-img"></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="about-section">
+    <!-- Our Journals Section -->
+    <section class="our-journals-section">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-5 mb-5 mb-lg-0">
-                    <img src="images/about-collage.jpg" alt="About Pouyan Press" class="img-fluid rounded">
-                </div>
-                <div class="col-lg-7 ps-lg-5">
-                    <h2 class="about-title">Pouyan Press</h2>
-                    <p class="about-text">
-                        Pouyan Press Publishing was founded in 2016 with academic experts who have years of experience in publishing books and journals. The publication is aimed to become one of the leading scientific publishers in the world. Pouyan Press is a multidisciplinary, scholarly Open Access publisher focused on scientific and technical Knowledges. It craves to select ground-breaking research based on modernism, aptness, scientific connotation, prospective spectator’s interests, etc. Additionally, it endeavors to provide backgrounds to researchers in support of their novel and valuable ideas. There are currently 88 world-known Editorial Board Members along with 356 Published articles in our box. Our journals maintain a fair peer-review system beside quality control in each step of the publication process.
-                    </p>
-                </div>
+            <h2>Our Journals</h2>
+            <div class="journal-card">
+                <h4>Computational Engineering and Physical Modeling</h4>
+                <p>Computational Engineering and Physical Modeling (CEPM) is an international open-access journal (online) published quarterly by Pouyan Press which was founded in 2017. The idea behind this journal is to provide an international platform for making a solid relation between civil engineers and computational and physical modelings. CEPM has no article processing charges (APCs) and submission charges.</p>
+            </div>
+            <div class="journal-card">
+                <h4>Journal of Engineering in Industrial Research</h4>
+                <p>Journal of Engineering in Industrial Research (JEIR) is an international open-access journal (online) published quarterly by Pouyan Press which was founded in 2020. The idea behind this journal is to provide an international platform for sharing novel, theoretical and practical research in all fields of Industrial and Manufacturing engineering. JEIR has no article processing charges (APCs) and submission charges.</p>
+            </div>
+            <div class="journal-card">
+                <h4>Reliability Engineering and Resilience</h4>
+                <p>Reliability Engineering and Resilience (RER) is an international open-access journal (online) published semi-annually by Pouyan Press which was founded in 2019. The idea behind this journal is to provide an international platform for finding the solution to make resilience networks. RER has no article processing charges (APCs) and submission charges.</p>
+            </div>
+            <div class="journal-card">
+                <h4>Journal of Soft Computing in Civil Engineering</h4>
+                <p>Journal of Soft Computing in Civil Engineering (SCCE) is an international open-access journal (online) published quarterly by Pouyan Press which was founded in 2017. SCCE is a double-blind peer-reviewed journal to provide a platform for researchers and practitioners in civil engineering and soft computing. SCCE has no article processing charges (APCs) and submission charges.</p>
+            </div>
+            <div class="journal-card">
+                <h4>Water and Environmental Sustainability</h4>
+                <p>Water and Environmental Sustainability (WES) is an international open-access journal (online) published quarterly by Pouyan Press which was founded in 2020. The idea behind this journal is to provide an international platform for making a solid relation between civil and environmental engineers and water and environmental sustainability. WES has no article processing charges (APCs) and submission charges.</p>
             </div>
         </div>
     </section>
 
-    <!-- Journals Section -->
-    <section class="journals-section">
+    <!-- Journal request form -->
+    <section class="form-section">
         <div class="container">
-            <h2 class="journals-title">Our Journals</h2>
-            <div class="row g-4 justify-content-center">
-                <div class="col-6 col-md-3">
-                    <img src="images/journal-1.jpg" alt="Journal 1" class="journal-cover img-fluid">
+            <h3>Journal request form</h3>
+            <p class="form-subtitle">If you want to hold a conference and publish your scientific findings please enter your request here. It will be reviewed by our expert and then they will call with you. Thanks</p>
+            <form>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="Name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="email" class="form-control" placeholder="Email" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="tel" class="form-control" placeholder="Phone No" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="file" class="form-control" required>
+                    </div>
+                    <div class="col-12 mt-4 text-start">
+                        <button type="submit" class="btn btn-send">SEND</button>
+                    </div>
                 </div>
-                <div class="col-6 col-md-3">
-                    <img src="images/journal-2.jpg" alt="Journal 2" class="journal-cover img-fluid">
-                </div>
-                <div class="col-6 col-md-3">
-                    <img src="images/journal-3.jpg" alt="Journal 3" class="journal-cover img-fluid">
-                </div>
-                <div class="col-6 col-md-3">
-                    <img src="images/journal-4.jpg" alt="Journal 4" class="journal-cover img-fluid">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats-section">
-        <div class="container">
-            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-4">
-                <div class="col stat-item">
-                    <div class="stat-number">5</div>
-                    <div class="stat-label">Journals</div>
-                </div>
-                <div class="col stat-item">
-                    <div class="stat-number">+88</div>
-                    <div class="stat-label">Editorial Board</div>
-                </div>
-                <div class="col stat-item">
-                    <div class="stat-number">+356</div>
-                    <div class="stat-label">Articles</div>
-                </div>
-                <div class="col stat-item">
-                    <div class="stat-number">+875</div>
-                    <div class="stat-label">Authors</div>
-                </div>
-                <div class="col stat-item">
-                    <div class="stat-number">+541</div>
-                    <div class="stat-label">Reviewers</div>
-                </div>
-                <div class="col stat-item">
-                    <div class="stat-number">+38</div>
-                    <div class="stat-label">Contributing Countries</div>
-                </div>
-            </div>
+            </form>
         </div>
     </section>
 
